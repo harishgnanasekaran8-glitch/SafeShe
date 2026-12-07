@@ -1,0 +1,649 @@
+
+/* ==========================================
+   SAFESHE - MAIN STYLESHEET
+========================================== */
+
+
+/* GENERAL RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Poppins", Arial, sans-serif;
+    background: #fff7fa;
+    color: #333;
+    line-height: 1.6;
+}
+
+button,
+input,
+textarea {
+    font-family: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+/* COLOR VARIABLES */
+
+:root {
+    --pink: #e83e78;
+    --dark-pink: #c92c65;
+    --light-pink: #ffe4ef;
+    --purple: #7654a8;
+    --white: #ffffff;
+    --text: #333333;
+    --muted: #777777;
+    --shadow: 0 5px 20px rgba(100, 40, 70, 0.09);
+}
+
+
+/* NAVIGATION BAR */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 7%;
+    background: white;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--pink);
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #444;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--pink);
+}
+
+
+/* MAIN CONTAINER */
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+
+/* WELCOME SECTION */
+
+.welcome-section {
+    text-align: center;
+    padding: 65px 15px 45px;
+}
+
+.welcome-tag {
+    color: var(--pink);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.welcome-section h1 {
+    color: #b82e62;
+    font-size: 42px;
+    margin: 12px 0;
+}
+
+.welcome-section p {
+    color: var(--muted);
+    font-size: 16px;
+}
+
+
+/* SOS SECTION */
+
+.sos-section {
+    background: linear-gradient(135deg, #ffe2ed, #fff0f5);
+    border-radius: 25px;
+    padding: 40px 20px;
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.sos-section h2 {
+    color: #a92356;
+    font-size: 27px;
+}
+
+.sos-section > p {
+    margin: 10px 0;
+    color: #666;
+}
+
+.sos-button {
+    width: 145px;
+    height: 145px;
+    border-radius: 50%;
+    border: 7px solid #ffc0d5;
+    background: #e51d57;
+    color: white;
+    font-size: 42px;
+    font-weight: 900;
+    margin: 25px 0;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(229, 29, 87, 0.35);
+    animation: sosPulse 2s infinite;
+    transition: 0.3s;
+}
+
+.sos-button:hover {
+    background: #bd1646;
+    transform: scale(1.05);
+}
+
+.sos-button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+@keyframes sosPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(229, 29, 87, 0.4);
+    }
+
+    70% {
+        box-shadow: 0 0 0 20px rgba(229, 29, 87, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(229, 29, 87, 0);
+    }
+}
+
+.emergency-status {
+    color: #a92356;
+    font-weight: 700;
+    margin: 10px auto;
+    overflow-wrap: anywhere;
+}
+
+.end-button {
+    background: #333;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+
+/* SECTION HEADINGS */
+
+.section {
+    margin-bottom: 55px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 27px;
+    color: #a92356;
+    margin-bottom: 28px;
+}
+
+
+/* ACTION CARDS */
+
+.action-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.action-card {
+    background: white;
+    padding: 28px;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: 0.3s;
+    min-width: 0;
+}
+
+.action-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(100, 40, 70, 0.14);
+}
+
+.card-icon {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.action-card h3 {
+    color: #b82e62;
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.action-card p {
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.small-status {
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+
+/* BUTTONS */
+
+.primary-button,
+.secondary-button {
+    display: inline-block;
+    background: var(--pink);
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.primary-button:hover {
+    background: var(--dark-pink);
+}
+
+.secondary-button {
+    background: var(--purple);
+}
+
+.secondary-button:hover {
+    background: #5c3c8d;
+}
+
+.call-button {
+    background: #239b63;
+}
+
+.call-button:hover {
+    background: #16794b;
+}
+
+
+/* MAP LINK */
+
+.map-link {
+    display: block;
+    margin-top: 15px;
+    color: var(--pink);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.map-link:hover {
+    text-decoration: underline;
+}
+
+
+/* VIDEO PREVIEW */
+
+.video-preview {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    margin: 15px auto;
+    background: #222;
+    border-radius: 12px;
+}
+
+
+/* FEATURE GRID */
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    background: white;
+    text-align: center;
+    padding: 25px 18px;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.feature-card span {
+    font-size: 35px;
+}
+
+.feature-card h3 {
+    color: #b82e62;
+    margin: 12px 0;
+}
+
+.feature-card p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+
+/* CONTACT SECTIONS */
+
+.contact-section {
+    background: white;
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 18px;
+    margin-bottom: 25px;
+    box-shadow: var(--shadow);
+}
+
+.contact-section h2 {
+    color: #a92356;
+    margin-bottom: 10px;
+}
+
+.contact-section p {
+    color: var(--muted);
+}
+
+
+/* FAKE CALL SCREEN */
+
+.fake-call-overlay {
+    position: fixed;
+    inset: 0;
+    background: #171717;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+}
+
+.fake-call-overlay[hidden],
+[hidden] {
+    display: none !important;
+}
+
+.fake-call-card {
+    width: 90%;
+    max-width: 380px;
+    padding: 35px 20px;
+}
+
+.incoming-label {
+    color: #cccccc;
+    font-size: 16px;
+}
+
+.fake-call-avatar {
+    width: 115px;
+    height: 115px;
+    background: #444;
+    border-radius: 50%;
+    margin: 35px auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 55px;
+}
+
+.fake-call-card h2 {
+    font-size: 32px;
+    margin: 15px 0;
+    color: white;
+}
+
+.fake-call-number {
+    color: #cccccc;
+}
+
+.fake-call-buttons {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 65px;
+    gap: 20px;
+}
+
+.fake-call-buttons button {
+    border: none;
+    border-radius: 30px;
+    padding: 15px 20px;
+    color: white;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.reject-button {
+    background: #e53935;
+}
+
+.accept-button {
+    background: #2eae60;
+}
+
+
+/* FOOTER */
+
+.footer {
+    background: #30202a;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    margin-top: 50px;
+}
+
+.footer p {
+    margin: 5px;
+    font-size: 14px;
+}
+
+
+/* CONTACT PAGE SUPPORT */
+
+.contact-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    background: #fff0f5;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+
+.contact-item button {
+    background: #e53935;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 8px 14px;
+    cursor: pointer;
+}
+
+
+/* FORMS */
+
+input,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin: 8px 0 15px;
+    font-size: 15px;
+}
+
+input:focus,
+textarea:focus {
+    outline: 2px solid #f3a5c1;
+    border-color: var(--pink);
+}
+
+label {
+    display: block;
+    text-align: left;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+
+/* BACK LINK */
+
+.back-link {
+    display: inline-block;
+    margin: 25px 0;
+    color: var(--pink);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+
+/* RESPONSIVE DESIGN - TABLET */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .welcome-section h1 {
+        font-size: 32px;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* RESPONSIVE DESIGN - MOBILE */
+
+@media (max-width: 550px) {
+
+    .container {
+        width: 92%;
+    }
+
+    .welcome-section {
+        padding-top: 40px;
+    }
+
+    .welcome-section h1 {
+        font-size: 28px;
+    }
+
+    .action-grid,
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sos-button {
+        width: 125px;
+        height: 125px;
+        font-size: 36px;
+    }
+
+    .section-title {
+        font-size: 23px;
+    }
+
+    .action-card {
+        padding: 22px 16px;
+    }
+
+    .fake-call-buttons {
+        gap: 12px;
+    }
+
+}
+
+/* ==========================================
+   EMERGENCY HISTORY PAGE
+========================================== */
+
+.history-card {
+    margin-bottom: 30px;
+}
+
+.history-item {
+    background: #fff0f5;
+    border-left: 5px solid #e83e78;
+    border-radius: 12px;
+    padding: 22px;
+    margin: 20px 0;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.history-item h3 {
+    color: #b82e62;
+    margin-bottom: 12px;
+}
+
+.history-item p {
+    margin: 8px 0;
+    color: #555;
+}
+
+.history-active {
+    color: #d97706 !important;
+    font-weight: bold;
+}
+
+.history-ended {
+    color: #16834b !important;
+    font-weight: bold;
+}
+
+.history-map {
+    display: inline-block;
+    margin-top: 12px;
+    color: #d63375;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.history-map:hover {
+    text-decoration: underline;
+}

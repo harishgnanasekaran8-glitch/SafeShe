@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Emergency History - SafeShe</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <a href="/" class="logo">SafeShe</a>
+
+        <nav class="nav-links">
+            <a href="/">Home</a>
+            <a href="/contacts">Manage Contacts</a>
+            <a href="/history">Emergency History</a>
+        </nav>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+
+        <section class="welcome-section">
+            <p class="welcome-tag">YOUR SAFETY RECORDS</p>
+            <h1>Emergency History</h1>
+            <p>View your previously recorded SOS activities.</p>
+        </section>
+
+
+        <!-- HISTORY CARD -->
+        <section class="action-card history-card">
+
+            <h2>Previous Emergency Records</h2>
+
+            <p id="historyMessage">
+                Loading emergency history...
+            </p>
+
+            <div id="historyList"></div>
+
+            <button id="refreshHistory"
+                    class="primary-button"
+                    type="button">
+                Refresh History
+            </button>
+
+        </section>
+
+        <div style="text-align:center;">
+            <a href="/" class="back-link">← Back to Home</a>
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>© 2026 SafeShe - Smart Women Safety System</p>
+        <p>Stay Safe. Stay Strong.</p>
+    </footer>
+
+
+    <!-- HISTORY JAVASCRIPT -->
+    <script>
+
+        const historyList =
+            document.getElementById("historyList");
+
+        const historyMessage =
+            document.getElementById("historyMessage");
+
+        const refreshButton =
+            document.getElementById("refreshHistory");
+
+
+        // LOAD EMERGENCY HISTORY
+        async function loadHistory() {
+
+            historyMessage.textContent =
+                "Loading emergency history...";
+
+            historyList.innerHTML = "";
+
+            try {
+
+                const response = await fetch("/api/history");
+
+                if (!response.ok) {
+                    throw new Error("Unable to load history");
+                }
+
+                const emergencies = await response.json();
+
+                if (!Array.isArray(emergencies)) {
+                    throw new Error("Invalid history data");
+                }
+
+                if (emergencies.length === 0) {
+
+                    historyMessage.textContent =
+                        "No emergency records found yet.";
+
+                    return;
+                }
+
+                historyMessage.textContent =
+                    `${emergencies.length} emergency record(s) found.`;
+
+
+                emergencies.forEach(emergency => {
+
+                    const card = document.createElement("div");
+
+                    card.className = "history-item";
+
+
+                    const heading = document.createElement("h3");
+
+                    heading.textContent =
+                        `Emergency #${emergency.id}`;
+
+
+                    const status = document.createElement("p");
+
+                    status.textContent =
+                        `Status: ${emergency.status}`;
+
+                    status.className =
+                        emergency.status === "ACTIVE"
+                        ? "history-active"
+                        : "history-ended";
+
+
+                    const created = document.createElement("p");
+
+                    created.textContent =
+                        "Started: " +
+                        formatDate(emergency.created_at);
+
+
+                    const ended = document.createElement("p");
+
+                    ended.textContent =
+                        "Ended: " +
+                        (emergency.ended_at
+                            ? formatDate(emergency.ended_at)
+                            : "Not ended");
+
+
+                    const location = document.createElement("p");
+
+                    if (
+                        emergency.latitude !== null &&
+                        emergency.longitude !== null
+                    ) {
+
+                        location.textContent =
+                            `GPS: ${emergency.latitude}, ${emergency.longitude}`;
+
+                        const map = document.createElement("a");
+
+                        map.href =
+                            `https://www.google.com/maps?q=${emergency.latitude},${emergency.longitude}`;
+
+                        map.textContent = "View on Google Maps";
+
+                        map.target = "_blank";
+                        map.rel = "noopener";
+
+                        map.className = "history-map";
+
+                        card.append(
+                            heading,
+                            status,
+                            created,
+                            ended,
+                            location,
+                            map
+                        );
+
+                    } else {
+
+                        location.textContent =
+                            "GPS location was not recorded.";
+
+                        card.append(
+                            heading,
+                            status,
+                            created,
+                            ended,
+                            location
+                        );
+
+                    }
+
+                    historyList.appendChild(card);
+
+                });
+
+            }
+
+            catch (error) {
+
+                console.error("History error:", error);
+
+                historyMessage.textContent =
+                    "Unable to load emergency history. Please check your Flask server.";
+
+            }
+
+        }
+
+
+        // FORMAT DATE AND TIME
+        function formatDate(dateValue) {
+
+            if (!dateValue) {
+                return "Not available";
+            }
+
+            const date = new Date(dateValue);
+
+            if (isNaN(date.getTime())) {
+                return dateValue;
+            }
+
+            return date.toLocaleString();
+
+        }
+
+
+        // REFRESH BUTTON
+        refreshButton.addEventListener(
+            "click",
+            loadHistory
+        );
+
+
+        // LOAD WHEN PAGE OPENS
+        loadHistory();
+
+    </script>
+
+</body>
+</html>
