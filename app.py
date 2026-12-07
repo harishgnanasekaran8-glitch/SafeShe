@@ -326,23 +326,14 @@ def get_history():
 # RUN APPLICATION
 # ==========================================
 
+import os
+
+# Initialize database when the application starts
+init_db()
+
 if __name__ == "__main__":
-
-    init_db()
-
     print("SafeShe server is starting...")
     print("Open: http://127.0.0.1:5000")
-
-    app.run(
-        host="127.0.0.1",
-        port=5000,
-        debug=True
-    )
-
-if __name__ == "__main__":
-    init_db()
-
-    import os
 
     app.run(
         host="0.0.0.0",
